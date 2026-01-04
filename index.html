@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine Information Portal</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 0;
+  color: #0f172a;
+}
+
+header {
+  background: #0ea5e9;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #0284c7;
+}
+
+ul {
+  margin-left: 20px;
+}
+
+.disclaimer {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #92400e;
+  background: #fef3c7;
+  padding: 10px;
+  border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>💊 Medicine Information Portal</h1>
+  <p>Educational use only</p>
+</header>
+
+<div class="container">
+
+<input list="medicines" id="medicine" placeholder="Search medicine name (example: paracetamol)" oninput="showInfo()">
+
+<datalist id="medicines">
+  <option value="paracetamol">
+  <option value="ibuprofen">
+  <option value="amoxicillin">
+  <option value="cetirizine">
+  <option value="azithromycin">
+  <option value="omeprazole">
+  <option value="metformin">
+  <option value="atorvastatin">
+  <option value="pantoprazole">
+</datalist>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+const data = {
+
+paracetamol: {
+  general: "Paracetamol is commonly used to reduce fever and relieve mild to moderate pain.",
+  uses: ["Fever", "Headache", "Body pain"],
+  side: ["Nausea", "Skin rash (rare)"],
+  precautions: ["Avoid overdose", "Consult a doctor if symptoms continue"],
+  ingredients: ["Paracetamol"]
+},
+
+ibuprofen: {
+  general: "Ibuprofen is a non-steroidal anti-inflammatory drug (NSAID).",
+  uses: ["Pain", "Inflammation", "Fever"],
+  side: ["Stomach upset", "Dizziness"],
+  precautions: ["Avoid empty stomach", "Consult doctor before use"],
+  ingredients: ["Ibuprofen"]
+},
+
+amoxicillin: {
+  general: "Amoxicillin is an antibiotic used to treat bacterial infections.",
+  uses: ["Bacterial infections"],
+  side: ["Diarrhea", "Nausea"],
+  precautions: ["Use only with medical advice"],
+  ingredients: ["Amoxicillin"]
+},
+
+cetirizine: {
+  general: "Cetirizine is an antihistamine used to relieve allergy symptoms.",
+  uses: ["Allergy", "Sneezing", "Runny nose"],
+  side: ["Drowsiness", "Dry mouth"],
+  precautions: ["Avoid driving if drowsy"],
+  ingredients: ["Cetirizine"]
+}
+
+};
+
+function showInfo() {
+  const name = document.getElementById("medicine").value.toLowerCase();
+  const m = data[name];
+  const out = document.getElementById("output");
+
+  if (!m) {
+    out.innerHTML = "";
+    return;
+  }
+
+  out.innerHTML = `
+  <div class="card">
+    <h2>${name.toUpperCase()}</h2>
+
+    <p><b>General Information:</b><br>${m.general}</p>
+
+    <p><b>Common Uses:</b></p>
+    <ul>${m.uses.map(x => `<li>${x}</li>`).join("")}</ul>
+
+    <p><b>Common Side Effects:</b></p>
+    <ul>${m.side.map(x => `<li>${x}</li>`).join("")}</ul>
+
+    <p><b>Precautions:</b></p>
+    <ul>${m.precautions.map(x => `<li>${x}</li>`).join("")}</ul>
+
+    <p><b>Ingredients:</b></p>
+    <ul>${m.ingredients.map(x => `<li>${x}</li>`).join("")}</ul>
+
+    <div class="disclaimer">
+      ⚠️ Disclaimer: This information is for educational purposes only.
+      It does not replace medical advice. Always consult a qualified
+      doctor or pharmacist before using any medicine.
+    </div>
+  </div>
+  `;
+}
+</script>
+
+</body>
+</html>
